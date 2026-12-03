@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="随记本">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173B30"/>
+      <stop offset="0.52" stop-color="#265643"/>
+      <stop offset="1" stop-color="#3A7159"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.12" r="0.95">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="1" stop-color="#F0EADD"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0A1E15" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect class="app-bg" width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect class="app-bg" width="512" height="512" rx="112" fill="url(#glow)"/>
+
+  <g filter="url(#shadow)">
+    <path d="M148 104H300L348 152V392a16 16 0 0 1-16 16H148a16 16 0 0 1-16-16V120a16 16 0 0 1 16-16Z" fill="url(#paper)"/>
+    <path d="M300 104v48h48Z" fill="#D9CFB8"/>
+    <path d="M300 104v48h48" fill="none" stroke="#C6B99C" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M178 158v210" stroke="#C99A56" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+  <g stroke="#A6B3A4" stroke-width="9" stroke-linecap="round">
+    <path d="M208 170h106"/>
+    <path d="M208 212h106"/>
+    <path d="M208 254h74"/>
+    <path d="M208 296h106"/>
+  </g>
+  <path d="M208 338h56" stroke="#C99A56" stroke-width="9" stroke-linecap="round"/>
+</svg>

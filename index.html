@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173B30">
+  <meta name="description" content="随记本 — 只保存在本机的在线笔记、备忘录与日记本，支持导出 Excel 与 HTML。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="随记本">
+  <meta name="application-name" content="随记本">
+  <meta name="format-detection" content="telephone=no">
+  <title>随记本 · 本地笔记</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/logo.svg">
+  <link rel="alternate icon" type="image/png" href="./icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-bold" viewBox="0 0 24 24"><path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/></symbol>
+    <symbol id="i-italic" viewBox="0 0 24 24"><path d="M14 4h5M5 20h5M15 4 9 20"/></symbol>
+    <symbol id="i-underline" viewBox="0 0 24 24"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/></symbol>
+    <symbol id="i-heading" viewBox="0 0 24 24"><path d="M5 5v14M15 5v14M5 12h10M18 19V9l2-1"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 12c0 3 2 5 5 5M14 12c0 3 2 5 5 5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-listnum" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3 5h2v4M3 13h2l-2 3h2M3 17h2l-2 3h2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="m10 11 4 4m0-4-4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5M12 8v4l3 2"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3 7 2 2 3-3M3 15l2 2 3-3M11 7h9M11 15h9"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M13 14h3M8 18h3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 4v6M8 14v6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13m0 0-3-3m3 3-3 3M20 16H7m0 0 3-3m-3 3 3 3"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#i-note"/></svg></span>
+        <div class="brand-text">
+          <h1>随记本</h1>
+          <p>记录只保存在这台设备</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg class="icon"><use href="#i-moon"/></svg>
+        </button>
+        <div class="dropdown-wrap">
+          <button class="btn btn-primary" id="exportBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            <svg class="icon"><use href="#i-download"/></svg><span>导出</span><svg class="icon chevron"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="dropdown" id="exportMenu" role="menu" hidden>
+            <button type="button" role="menuitem" data-action="export-xlsx"><svg class="icon"><use href="#i-table"/></svg><span>导出 Excel（.xlsx）</span></button>
+            <button type="button" role="menuitem" data-action="export-html-all"><svg class="icon"><use href="#i-code"/></svg><span>导出全部笔记（HTML）</span></button>
+            <button type="button" role="menuitem" data-action="export-html-one"><svg class="icon"><use href="#i-code"/></svg><span>导出当前笔记（HTML）</span></button>
+            <div class="dropdown-divider"></div>
+            <button type="button" role="menuitem" data-action="backup"><svg class="icon"><use href="#i-backup"/></svg><span>备份数据（.json）</span></button>
+            <button type="button" role="menuitem" data-action="restore"><svg class="icon"><use href="#i-restore"/></svg><span>恢复备份（.json）</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <div class="search-box">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索标题、正文或标签" autocomplete="off" aria-label="搜索笔记">
+            <kbd>/</kbd>
+          </div>
+          <div class="list-toolbar">
+            <span id="noteCount">0 条笔记</span>
+            <button class="link-btn" id="sortBtn" type="button"><svg class="icon"><use href="#i-sort"/></svg><span id="sortLabel">最近更新</span></button>
+          </div>
+          <div class="tag-filters" id="tagFilters" aria-label="标签筛选"></div>
+        </div>
+        <div class="note-list" id="noteList" role="listbox" aria-label="笔记列表"></div>
+        <div class="sidebar-foot">
+          <button class="new-note-btn" id="newNoteBtn" type="button"><svg class="icon"><use href="#i-plus"/></svg>新建笔记</button>
+          <span class="storage-hint" id="storageHint" title="估算的本机占用空间"></span>
+        </div>
+      </aside>
+
+      <section class="editor-pane" id="editorPane">
+        <div class="editor-empty" id="editorEmpty">
+          <div class="empty-art" aria-hidden="true">
+            <div class="empty-sheet"></div><div class="empty-sheet back"></div>
+            <svg class="icon"><use href="#i-plus"/></svg>
+          </div>
+          <h2>想到什么，就记下来</h2>
+          <p>左侧选择一条笔记，或点击「新建笔记」开始记录。</p>
+          <button class="btn btn-primary" id="emptyNewBtn" type="button"><svg class="icon"><use href="#i-plus"/></svg>写第一条笔记</button>
+          <p class="empty-tip">笔记本 / 备忘录 / 日记本 / 自定义 · 自动保存 · 数据只在本机</p>
+        </div>
+
+        <div class="editor" id="editor" hidden>
+          <div class="editor-bar">
+            <button class="icon-btn mobile-only" id="backBtn" type="button" aria-label="返回列表"><svg class="icon"><use href="#i-back"/></svg></button>
+            <button class="type-btn" id="typeBtn" type="button" aria-label="切换本型" title="切换本型">
+              <svg class="icon" id="typeIcon"><use href="#i-note"/></svg><span id="typeLabel">笔记本</span><svg class="icon chevron"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="editor-meta" id="editorMeta"></div>
+            <div class="editor-actions">
+              <button class="icon-btn" id="pinBtn" type="button" aria-label="置顶笔记" title="置顶 / 取消置顶"><svg class="icon"><use href="#i-pin"/></svg></button>
+              <button class="icon-btn danger" id="deleteBtn" type="button" aria-label="删除笔记" title="删除笔记"><svg class="icon"><use href="#i-trash"/></svg></button>
+            </div>
+          </div>
+          <div class="editor-scroll">
+            <input class="title-input" id="noteTitle" type="text" placeholder="无标题笔记" maxlength="200" aria-label="笔记标题">
+            <input class="tags-input" id="noteTags" type="text" placeholder="标签：用逗号分隔，例如 工作, 灵感" aria-label="笔记标签">
+            <div class="custom-form-bar" id="customFormBar" hidden role="group" aria-label="自定义编辑形式">
+              <span>编辑形式</span>
+              <button type="button" data-mode="notebook"><svg class="icon"><use href="#i-note"/></svg>自由文本</button>
+              <button type="button" data-mode="memo"><svg class="icon"><use href="#i-checklist"/></svg>要点清单</button>
+              <button type="button" data-mode="diary"><svg class="icon"><use href="#i-calendar"/></svg>图文日记</button>
+            </div>
+
+            <div class="form-panel" id="formNotebook">
+              <div class="toolbar" id="toolbar" role="toolbar" aria-label="格式工具栏">
+                <button type="button" data-cmd="bold" title="加粗 (Ctrl+B)"><svg class="icon"><use href="#i-bold"/></svg></button>
+                <button type="button" data-cmd="italic" title="斜体 (Ctrl+I)"><svg class="icon"><use href="#i-italic"/></svg></button>
+                <button type="button" data-cmd="underline" title="下划线 (Ctrl+U)"><svg class="icon"><use href="#i-underline"/></svg></button>
+                <span class="toolbar-sep"></span>
+                <button type="button" data-cmd="formatBlock" data-value="h2" title="小标题"><svg class="icon"><use href="#i-heading"/></svg></button>
+                <button type="button" data-cmd="formatBlock" data-value="blockquote" title="引用"><svg class="icon"><use href="#i-quote"/></svg></button>
+                <button type="button" data-cmd="insertUnorderedList" title="项目符号列表"><svg class="icon"><use href="#i-list"/></svg></button>
+                <button type="button" data-cmd="insertOrderedList" title="编号列表"><svg class="icon"><use href="#i-listnum"/></svg></button>
+                <span class="toolbar-sep"></span>
+                <button type="button" data-cmd="image" title="插入图片（也可直接粘贴或拖入）"><svg class="icon"><use href="#i-image"/></svg></button>
+                <button type="button" data-cmd="removeFormat" title="清除格式"><svg class="icon"><use href="#i-clear"/></svg></button>
+              </div>
+              <div class="note-body" id="noteBody" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="笔记正文" data-placeholder="写下你的想法…… 可以直接粘贴图片"></div>
+            </div>
+
+            <div class="form-panel" id="formMemo" hidden>
+              <p class="form-hint">一条一行，点击方框标记完成</p>
+              <div class="memo-list" id="memoList"></div>
+              <button class="add-block-btn" id="memoAddBtn" type="button"><svg class="icon"><use href="#i-plus"/></svg>添加要点</button>
+            </div>
+
+            <div class="form-panel" id="formDiary" hidden>
+              <p class="form-hint">每段可放一张图，点击「图左 / 图右」切换图文位置</p>
+              <div class="diary-list" id="diaryList"></div>
+              <button class="add-block-btn" id="diaryAddBtn" type="button"><svg class="icon"><use href="#i-plus"/></svg>添加图文段落</button>
+            </div>
+          </div>
+          <div class="editor-foot">
+            <span id="saveStatus" aria-live="polite">已自动保存</span>
+            <span id="wordCount">0 字</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <input type="file" id="imageInput" accept="image/*" multiple hidden>
+  <input type="file" id="restoreInput" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">请确认</h2>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirmCancel" type="button">取消</button>
+        <button class="btn btn-danger" id="confirmOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="typeModal" hidden>
+    <div class="modal type-modal" role="dialog" aria-modal="true" aria-labelledby="typeModalTitle">
+      <h2 id="typeModalTitle">选择本型</h2>
+      <p id="typeModalDesc">新建一条笔记，或切换当前笔记的编辑形式。已有内容会保留。</p>
+      <div class="type-options" id="typeOptions">
+        <button type="button" data-type="notebook"><svg class="icon"><use href="#i-note"/></svg><strong>笔记本</strong><small>像 Word 一样自由编辑，支持图文混排</small></button>
+        <button type="button" data-type="memo"><svg class="icon"><use href="#i-checklist"/></svg><strong>备忘录</strong><small>一条条短要点、摘要，可勾选完成</small></button>
+        <button type="button" data-type="diary"><svg class="icon"><use href="#i-calendar"/></svg><strong>日记本</strong><small>图文分段，图左文右或文左图右</small></button>
+        <button type="button" data-type="custom"><svg class="icon"><use href="#i-sliders"/></svg><strong>自定义</strong><small>自己在三种形式间随时切换</small></button>
+      </div>
+      <div class="modal-actions"><button class="btn btn-ghost" id="typeCancelBtn" type="button">取消</button></div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
